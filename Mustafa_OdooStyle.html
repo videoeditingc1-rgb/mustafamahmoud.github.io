@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mustafa Mahmoud — Portfolio (Odoo-like)</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Reset & basics */
+    :root{
+      --accent:#ffcc00;
+      --muted:#6b6b6b;
+      --maxw:1100px;
+      --card-bg:#fff;
+      --shadow: 0 8px 24px rgba(17,17,17,0.06);
+      --radius:14px;
+      --green:#25d366;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter, "Segoe UI", Roboto, "Noto Sans", system-ui, -apple-system, Arial;
+      background: #f6f7f9;color:#111;
+      -webkit-font-smoothing:antialiased;
+    }
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:30px}
+    /* Header */
+    .header{display:flex;gap:24px;align-items:center;background:var(--card-bg);padding:22px;border-radius:18px;box-shadow:var(--shadow)}
+    .photo{width:140px;height:140px;border-radius:12px;overflow:hidden;flex:0 0 140px;border:4px solid rgba(0,0,0,0.04)}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .intro{flex:1}
+    .intro h1{margin:0;font-size:22px;letter-spacing:0.3px}
+    .intro p{margin:8px 0;color:var(--muted)}
+    .actions{display:flex;gap:10px}
+    .btn{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:10px 14px;border-radius:10px;text-decoration:none;color:inherit;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ffb84d);border:none;color:#111}
+    /* Two-column bilingual layout for about and pricing labels */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    /* About card */
+    .card{background:var(--card-bg);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(17,17,17,0.04)}
+    .about-text{line-height:1.7;color:#333}
+    /* Videos */
+    .videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
+    .video-card{border-radius:12px;overflow:hidden;background:#000;display:block;position:relative}
+    .video-card iframe{width:100%;height:200px;border:0;display:block}
+    /* Pricing */
+    .pricing-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:16px}
+    .plan{width:300px;background:linear-gradient(180deg,#fff,#fbfbfb);padding:18px;border-radius:12px;box-shadow:var(--shadow);text-align:left}
+    .plan h3{margin:0 0 6px;font-size:18px}
+    .price-row{display:flex;align-items:baseline;gap:12px}
+    .egp{font-weight:700;color:#222}
+    .usd{color:var(--muted);font-size:14px}
+    .plan p{color:#444;font-size:14px;line-height:1.6;margin-top:10px}
+    /* Contact footer */
+    .contact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+    .socials a{display:inline-block;margin-left:8px;text-decoration:none;color:var(--muted);font-weight:600}
+    .whatsapp{background:var(--green);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+    /* Responsive / RTL support for Arabic blocks */
+    .arabic{direction:rtl;text-align:right}
+    .english{direction:ltr;text-align:left}
+    @media (max-width:880px){
+      .header{flex-direction:column;align-items:center;text-align:center}
+      .two-col{grid-template-columns:1fr}
+      .contact{flex-direction:column;gap:12px}
+      .socials a{margin-left:0;margin-right:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header" data-aos="fade-up">
+      <div class="photo"><img src="https://i.postimg.cc/SKcBpZGQ/Whats-App-Image-2025-10-25-at-23-52-48-24d55ad9.jpg
+" alt="Mustafa Mahmoud"></div>
+      <div class="intro">
+        <h1>Mustafa Mahmoud <span style="color:var(--muted);font-weight:600">| Video Editor</span></h1>
+        <p class="about-text">I'm a video editor specialized in short-form content and cinematic Reels — dynamic pacing, color-rich visuals and attention-grabbing edits.</p>
+        <div style="margin-top:10px" class="actions">
+          <a class="btn primary" href="#pricing">See Plans</a>
+          <a class="btn" href="#work">View Work</a>
+        </div>
+      </div>
+      <div style="min-width:120px;text-align:right">
+        <div style="color:var(--muted);font-size:14px">Contact</div>
+        <div style="margin-top:8px">
+          <div style="font-weight:700">WhatsApp</div>
+          <div style="color:var(--muted)">+20 120 672 7294</div>
+          <div style="margin-top:8px"><a class="socials" href="https://www.instagram.com/mustafa_mhmod1" target="_blank">Instagram</a></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About bilingual -->
+    <section class="two-col" data-aos="fade-up">
+      <div class="card arabic">
+        <h3>نبذة</h3>
+        <p class="about-text">أنا مصطفى محمود — متخصص في مونتاج الفيديو القصير (ريلز)، أعمل على خلق محتوى سريع ومؤثر من خلال إيقاع متقن، انتقالات سلسة وتصحيح ألوان مميز يساعد علامتك التجارية على لفت الانتباه في ثوانٍ.</p>
+      </div>
+      <div class="card english">
+        <h3>About</h3>
+        <p class="about-text">I'm Mustafa Mahmoud — a Reels & short-form video editor. I create attention-grabbing edits with precise pacing, smooth transitions and professional color work to elevate brands and creators.</p>
+      </div>
+    </section>
+
+    <!-- Videos -->
+    <section id="work" data-aos="fade-up">
+      <h3 style="margin-top:26px">Showreel / Work — أعمالي</h3>
+      <div class="videos-grid">
+        <div class="video-card"><iframe src="https://drive.google.com/file/d/1XC9rTcc-6zUiQ2KhGbVD6XK9MXGbAXF2/preview" allow="autoplay; fullscreen"></iframe></div>
+        <div class="video-card"><iframe src="https://drive.google.com/file/d/1jvbkTlo9t9DWWxfbs6jdWgeVWcvgbA-8/preview" allow="autoplay; fullscreen"></iframe></div>
+        <div class="video-card"><iframe src="https://drive.google.com/file/d/17INeeRW0qpCwBzgQcKMFU_ATbYkWuP3k/preview" allow="autoplay; fullscreen"></iframe></div>
+      </div>
+    </section>
+
+    <!-- Pricing bilingual side-by-side -->
+    <section id="pricing" class="two-col" data-aos="fade-up" style="margin-top:30px">
+      <div class="card arabic">
+        <h3>🎬 خطط تعديل الريلز</h3>
+        <div class="pricing-grid">
+          <div class="plan">
+            <h3>🟢 Basic Reel — باقة أساسية</h3>
+            <div class="price-row"><div class="egp">350 EGP</div><div class="usd">/ $7</div></div>
+            <p>⏱️ مدة: حتى 30 ثانية<br>✂️ قص سريع وتزامن صوت<br>🎞️ انتقالات بسيطة<br>🎨 لون طبيعي بدون تصحيح<br>🚀 تسليم خلال يومين</p>
+          </div>
+          <div class="plan">
+            <h3>🔵 Standard Reel — باقة قياسية</h3>
+            <div class="price-row"><div class="egp">450 EGP</div><div class="usd">/ $9</div></div>
+            <p>⏱️ مدة: 30–60 ثانية<br>🎬 مونتاج احترافي<br>🌈 تصحيح ألوان بسيط + حركة ديناميكية<br>🔁 تعديل واحد مجاني<br>🚀 تسليم خلال 2–3 أيام</p>
+          </div>
+          <div class="plan">
+            <h3>🟣 Premium Reel — باقة مميزة</h3>
+            <div class="price-row"><div class="egp">550 EGP</div><div class="usd">/ $11</div></div>
+            <p>⏱️ مدة: حتى 90 ثانية<br>🎞️ مونتاج سينمائي كامل<br>🎨 Color Grading احترافي<br>🔤 Motion Text & Transitions مميزة<br>🔁 تعديلان مجانيان<br>🚀 تسليم خلال 3–4 أيام</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card english">
+        <h3>🎬 Reels Editing Plans</h3>
+        <div class="pricing-grid">
+          <div class="plan">
+            <h3>🟢 Basic Reel</h3>
+            <div class="price-row"><div class="egp">350 EGP</div><div class="usd">/ $7</div></div>
+            <p>Duration: up to 30s<br>Quick cuts & audio sync<br>Simple transitions<br>Natural color (no grading)<br>Delivery within 2 days</p>
+          </div>
+          <div class="plan">
+            <h3>🔵 Standard Reel</h3>
+            <div class="price-row"><div class="egp">450 EGP</div><div class="usd">/ $9</div></div>
+            <p>Duration: 30–60s<br>Professional editing<br>Light color correction + dynamic motion<br>1 free revision<br>Delivery within 2–3 days</p>
+          </div>
+          <div class="plan">
+            <h3>🟣 Premium Reel</h3>
+            <div class="price-row"><div class="egp">550 EGP</div><div class="usd">/ $11</div></div>
+            <p>Duration: up to 90s<br>Full cinematic edit<br>Professional color grading<br>Motion text & transitions<br>2 free revisions<br>Delivery within 3–4 days</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section data-aos="fade-up" style="margin-top:20px">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+        <div>
+          <h3>Get in touch — تواصل</h3>
+          <p style="color:var(--muted);margin-top:6px">Send a message on WhatsApp or check my Instagram.</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="whatsapp" href="https://wa.me/201206727294?text=مرحبًا%20مصطفى%20،%20أريد%20الاستفسار%20عن%20خطط%20المونتاج" target="_blank">💬 WhatsApp</a>
+          <a class="btn" href="https://www.instagram.com/mustafa_mhmod1" target="_blank">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Mustafa Mahmoud — Video Editor
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({duration:900,once:true});</script>
+</body>
+</html>
